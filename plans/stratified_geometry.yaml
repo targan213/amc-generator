@@ -1,0 +1,25 @@
+name: stratified_geometry
+generator_model: claude-sonnet-4-6
+judge_model: claude-opus-4-7
+
+# Demonstrates subtopic stratification (Fix 5).
+# Each subtopic block generates `count` problems targeting that specific subtopic.
+# retrieve_similar() will soft-filter the candidate pool to match the subtopic
+# keyword, and the generator prompt will include the subtopic as a steering hint.
+
+problems:
+  - topic: geometry
+    difficulty: 2
+    subtopics:
+      - {name: "polygon area", count: 4}
+      - {name: "circles", count: 3}
+      - {name: "similar triangles", count: 3}
+      - {name: "coordinate geometry", count: 3}
+      - {name: "angles in polygons", count: 4}
+
+  - topic: geometry
+    difficulty: 3
+    subtopics:
+      - {name: "circle tangents", count: 3}
+      - {name: "triangle area ratios", count: 3}
+      - {name: "3D geometry", count: 2}

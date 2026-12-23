@@ -1,0 +1,44 @@
+name: varied_10c
+generator_model: claude-sonnet-4-6
+judge_model: claude-opus-4-7
+
+problems:
+  - topic: probability
+    difficulty: 3
+    concepts: ["Bayes theorem", "conditional probability", "tree diagrams"]
+
+  - topic: algebra
+    difficulty: 4
+    concepts: ["complex numbers", "roots of unity", "polynomial roots"]
+
+  - topic: number_theory
+    difficulty: 4
+    concepts: ["prime factorization", "perfect squares", "sum of divisors"]
+
+  - topic: geometry
+    difficulty: 2
+    concepts: ["similar triangles", "scale factor", "area ratios"]
+
+  - topic: combinatorics
+    difficulty: 4
+    concepts: ["inclusion-exclusion", "derangements", "permutations"]
+
+  - topic: algebra
+    difficulty: 5
+    concepts: ["AM-GM inequality", "Cauchy-Schwarz", "optimization"]
+
+  - topic: geometry
+    difficulty: 3
+    concepts: ["coordinate geometry", "shoelace formula", "lattice points"]
+
+  - topic: probability
+    difficulty: 2
+    concepts: ["independent events", "complementary counting", "sample space"]
+
+  - topic: number_theory
+    difficulty: 5
+    concepts: ["Fermat little theorem", "primitive roots", "quadratic residues"]
+
+  - topic: combinatorics
+    difficulty: 3
+    concepts: ["binomial coefficients", "Pascal triangle", "Vandermonde identity"]

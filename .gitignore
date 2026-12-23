@@ -18,8 +18,15 @@ build/
 # Data (raw inputs and generated output stay local)
 data/raw/*
 data/generated/*
+data/processed/*
+data/rejected/*
 !data/raw/.gitkeep
 !data/generated/.gitkeep
+!data/processed/.gitkeep
+!data/rejected/.gitkeep
+
+# Claude Code session data
+.claude/
 
 # Vector DB
 chroma_db/

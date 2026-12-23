@@ -1,0 +1,60 @@
+name: balanced_bank
+generator_model: claude-sonnet-4-6
+judge_model: claude-opus-4-7
+
+# 30 problems: 5 topics × 3 difficulties × 2 problems each
+problems:
+  # Algebra
+  - topic: algebra
+    difficulty: 2
+    count: 2
+  - topic: algebra
+    difficulty: 3
+    count: 2
+  - topic: algebra
+    difficulty: 4
+    count: 2
+
+  # Geometry
+  - topic: geometry
+    difficulty: 2
+    count: 2
+  - topic: geometry
+    difficulty: 3
+    count: 2
+  - topic: geometry
+    difficulty: 4
+    count: 2
+
+  # Number theory
+  - topic: number_theory
+    difficulty: 2
+    count: 2
+  - topic: number_theory
+    difficulty: 3
+    count: 2
+  - topic: number_theory
+    difficulty: 4
+    count: 2
+
+  # Combinatorics
+  - topic: combinatorics
+    difficulty: 2
+    count: 2
+  - topic: combinatorics
+    difficulty: 3
+    count: 2
+  - topic: combinatorics
+    difficulty: 4
+    count: 2
+
+  # Probability
+  - topic: probability
+    difficulty: 2
+    count: 2
+  - topic: probability
+    difficulty: 3
+    count: 2
+  - topic: probability
+    difficulty: 4
+    count: 2

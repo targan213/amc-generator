@@ -1,0 +1,37 @@
+Style guidelines:
+- Exactly five answer choices labeled A through E
+- One unambiguously correct answer; no other choice could reasonably be correct
+- Distractors should be plausible (common errors, off-by-one, sign mistakes)
+- Problem statement must be self-contained, precise, and free of ambiguity
+- Difficulty scale: 1-2 = problems 1-10 on a 25-problem AMC test, 3 = problems 11-20, 4-5 = problems 21-25 (require creative insight)
+
+Generate a NEW original AMC-style problem with:
+  Topic      : <<TOPIC>>
+  Difficulty : <<DIFFICULTY>> / 5
+  Concepts   : <<CONCEPTS>>
+
+Reference problems (real AMC problems at similar topic/difficulty). Use these to calibrate style and rigor — do NOT copy or trivially vary them.
+
+<<EXAMPLES>>
+
+Before emitting JSON, silently verify:
+1. The stated answer is mathematically correct
+2. No other choice is also correct or arguably correct
+3. The difficulty matches the requested level
+4. The problem does not duplicate any reference problem above
+Record your verification reasoning concisely in the 'generator_notes' field.
+
+OUTPUT INSTRUCTION: Your ENTIRE response must be a single JSON object. Do NOT write any reasoning, thinking, scratchwork, or text before or after the JSON — not even one word. Start your response with { and end with }.
+
+Exactly these keys:
+{
+  "problem": "<full problem statement>",
+  "choices": {"A": "<text>", "B": "<text>", "C": "<text>", "D": "<text>", "E": "<text>"},
+  "answer": "<one letter: A B C D or E>",
+  "solution": "<complete step-by-step solution>",
+  "topic": "<one of: <<VALID_TOPICS>>>",
+  "subtopic": "<2-5 word phrase>",
+  "concepts": ["<concept1>", ...],
+  "difficulty": <integer 1-5>,
+  "generator_notes": "<your self-verification reasoning>"
+}

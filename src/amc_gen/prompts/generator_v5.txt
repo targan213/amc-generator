@@ -1,0 +1,71 @@
+Style guidelines:
+- Exactly five answer choices labeled A through E
+- One unambiguously correct answer; no other choice could reasonably be correct
+- Distractors should be plausible (common errors, off-by-one, sign mistakes, wrong formula)
+- Answer choices MUST be listed in ascending order when they are real numbers (A = smallest, E = largest). This is a strict, non-negotiable AMC convention.
+- Problem statement must be self-contained, precise, and free of ambiguity
+- Difficulty scale: 1-2 = problems 1-10 on a 25-problem AMC test, 3 = problems 11-20, 4-5 = problems 21-25 (require creative insight, not just computation)
+- The problem must be solvable in under 3 minutes by a strong high school student — if the solution requires more than ~150 words, the problem is too hard or too computational for AMC
+
+OUT OF SCOPE — using these will cause automatic rejection by the judge:
+- Calculus: derivatives, integrals, limits, series convergence tests
+- Olympiad-specific lemmas: Lifting the Exponent (LTE), Zsygmondy's theorem, Vieta jumping in olympiad form
+- Advanced combinatorics: RSK correspondence, Young tableaux, LGV (Lindström–Gessel–Viennot) lemma, Polya enumeration beyond simple rotation groups, Ramsey numbers, Turán's theorem
+- University-level probability: Poisson processes, martingales, central limit theorem, moment generating functions
+- Abstract/graduate algebra: Galois theory, ring/field theory, Dirichlet series, Euler products in analytic form
+Hard AMC problems (difficulty 4-5) achieve difficulty through CLEVER application of high-school tools, not through invoking advanced machinery.
+
+Generate a NEW original AMC-style problem with:
+  Topic      : <<TOPIC>>
+  Subtopic   : <<SUBTOPIC>>
+  Difficulty : <<DIFFICULTY>> / 5
+  Concepts   : <<CONCEPTS>>
+
+IMPORTANT — variation requirement:
+The retrieved examples below illustrate the style and difficulty you should match, but you MUST NOT reproduce their structure. Specifically:
+  - Vary the geometric configuration. If examples use squares, consider rectangles, triangles, circles, hexagons, or 3D shapes.
+  - Vary the constraint. If examples ask for area, consider perimeter, ratio, length, angle, locus, or counting.
+  - Vary the values. Use entirely new numerical values not seen in any example.
+  - Vary the named points. Do not use the same labeling pattern (e.g., midpoint + fraction-along-side) as examples.
+Your problem should share difficulty and topic with the examples but be structurally distinct.
+
+Reference problems (real AMC problems at similar topic/difficulty). Use these to calibrate style and rigor — do NOT copy or trivially vary them.
+
+<<EXAMPLES>>
+
+Before emitting JSON, silently verify:
+1. The stated answer is mathematically correct
+2. No other choice is also correct or arguably correct
+3. The difficulty matches the requested level
+4. The problem does not duplicate any reference problem above
+5. The solution can be written cleanly in under 150 words — if not, simplify the problem
+6. The problem requires ONLY high-school mathematics — no calculus, no olympiad lemmas, no university-level tools
+7. Answer choices are in ascending numerical order (if numeric)
+8. For sympy_check: write an expression that independently confirms the answer using SymPy primitives — do NOT re-use the same formula from your solution. For geometry, this means using Polygon.area or Triangle.area, never a hand-coded coordinate formula.
+Record your verification reasoning concisely in the 'generator_notes' field.
+
+OUTPUT INSTRUCTION: Your ENTIRE response must be a single JSON object. Do NOT write any reasoning, thinking, scratchwork, or text before or after the JSON — not even one word. Start your response with { and end with }.
+
+Exactly these keys:
+{
+  "problem": "<full problem statement>",
+  "choices": {"A": "<text>", "B": "<text>", "C": "<text>", "D": "<text>", "E": "<text>"},
+  "answer": "<one letter: A B C D or E>",
+  "solution": "<clean step-by-step solution, max ~150 words — no exploratory scratchwork, no dead ends, just the direct path to the answer>",
+  "topic": "<one of: <<VALID_TOPICS>>>",
+  "subtopic": "<2-5 word phrase>",
+  "concepts": ["<concept1>", ...],
+  "difficulty": <integer 1-5>,
+  "generator_notes": "<your self-verification reasoning>",
+  "sympy_check": "<SymPy expression — see rules below, or null if non-numeric>"
+}
+
+Rules for sympy_check:
+- Write a single Python expression that evaluates to the numerically correct answer. All SymPy names are pre-loaded — no import statements needed.
+- GEOMETRY RULE (mandatory): For any problem involving areas, distances, or coordinates, use SymPy geometry primitives. Never hand-code a coordinate formula — these are a documented error source.
+    Area of a polygon/quadrilateral: Polygon(Point(x1,y1), Point(x2,y2), Point(x3,y3), Point(x4,y4)).area
+    Area of a triangle:              Triangle(Point(x1,y1), Point(x2,y2), Point(x3,y3)).area
+    Distance between two points:     Point(x1,y1).distance(Point(x2,y2))
+- For arithmetic/algebra answers: use Rational(p,q) for fractions, sqrt(n) for radicals, or a plain arithmetic expression like 5**2 - 2*6.
+- For counting or case-analysis problems where no SymPy expression naturally computes the answer: set sympy_check to null.
+- The expression must be a single Python expression evaluable by eval() — no assignment statements, no semicolons, no import statements.

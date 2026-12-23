@@ -1,0 +1,133 @@
+name: hundred
+generator_model: claude-opus-5-5
+judge_model: claude-sonnet-4-6
+
+# Target: reach 100 approved problems (have 30, need 70 more)
+# 100 distinct tasks, d3-d5 heavy to fix the easy skew
+# Run: generate_bank.py --plan plans/hundred.yaml --until-approved 100 --concurrency 3
+
+problems:
+  # ── ALGEBRA (20 tasks: d3×5, d4×9, d5×6) ─────────────────────────────────
+  - {topic: algebra, difficulty: 3, concepts: ["systems of equations", "substitution", "elimination"]}
+  - {topic: algebra, difficulty: 3, concepts: ["absolute value inequalities", "case analysis"]}
+  - {topic: algebra, difficulty: 3, concepts: ["polynomial factoring", "rational roots theorem"]}
+  - {topic: algebra, difficulty: 3, concepts: ["arithmetic sequences", "telescoping sums"]}
+  - {topic: algebra, difficulty: 3, concepts: ["quadratic inequalities", "discriminant", "parabola vertex"]}
+
+  - {topic: algebra, difficulty: 4, concepts: ["functional equations", "Cauchy-type equation"]}
+  - {topic: algebra, difficulty: 4, concepts: ["logarithms", "change of base", "log identities"]}
+  - {topic: algebra, difficulty: 4, concepts: ["complex numbers", "polar form", "argument"]}
+  - {topic: algebra, difficulty: 4, concepts: ["polynomial remainder theorem", "factor theorem", "Vieta's formulas"]}
+  - {topic: algebra, difficulty: 4, concepts: ["recurrence relations", "characteristic equation"]}
+  - {topic: algebra, difficulty: 4, concepts: ["exponential equations", "substitution", "change of variable"]}
+  - {topic: algebra, difficulty: 4, concepts: ["symmetric functions", "Newton's identities", "power sums"]}
+  - {topic: algebra, difficulty: 4, concepts: ["floor function", "ceiling function", "fractional part"]}
+  - {topic: algebra, difficulty: 4, concepts: ["AM-GM inequality", "weighted AM-GM", "optimization"]}
+
+  - {topic: algebra, difficulty: 5, concepts: ["AM-GM", "Cauchy-Schwarz", "constrained optimization"]}
+  - {topic: algebra, difficulty: 5, concepts: ["functional equations", "injectivity", "integer-valued functions"]}
+  - {topic: algebra, difficulty: 5, concepts: ["power mean inequality", "Jensen's inequality", "convexity"]}
+  - {topic: algebra, difficulty: 5, concepts: ["polynomial with integer roots", "Vieta's formulas", "symmetric sum manipulation"]}
+  - {topic: algebra, difficulty: 5, concepts: ["infinite series", "telescoping product", "partial fractions"]}
+  - {topic: algebra, difficulty: 5, concepts: ["floor function", "fractional part", "ceiling", "integer constraint"]}
+
+  # ── GEOMETRY (20 tasks: d3×5, d4×9, d5×6) ────────────────────────────────
+  - {topic: geometry, difficulty: 3, concepts: ["similar triangles", "AA similarity", "scale factor"]}
+  - {topic: geometry, difficulty: 3, concepts: ["coordinate geometry", "shoelace formula", "lattice points"]}
+  - {topic: geometry, difficulty: 3, concepts: ["inscribed angle theorem", "central angle", "arc length"]}
+  - {topic: geometry, difficulty: 3, concepts: ["area ratios", "medians", "centroid"]}
+  - {topic: geometry, difficulty: 3, concepts: ["Pythagorean theorem", "30-60-90 triangle", "altitude"]}
+
+  - {topic: geometry, difficulty: 4, concepts: ["angle bisector theorem", "incircle", "inradius"]}
+  - {topic: geometry, difficulty: 4, concepts: ["Heron's formula", "circumradius", "law of cosines"]}
+  - {topic: geometry, difficulty: 4, concepts: ["tangent lines", "power of a point", "secant"]}
+  - {topic: geometry, difficulty: 4, concepts: ["3D geometry", "tetrahedron", "volume", "cross-section"]}
+  - {topic: geometry, difficulty: 4, concepts: ["mass point geometry", "cevians", "Ceva's theorem"]}
+  - {topic: geometry, difficulty: 4, concepts: ["Stewart's theorem", "angle bisector length"]}
+  - {topic: geometry, difficulty: 4, concepts: ["homothety", "dilation", "spiral similarity"]}
+  - {topic: geometry, difficulty: 4, concepts: ["polygon area", "Pick's theorem", "lattice polygon"]}
+  - {topic: geometry, difficulty: 4, concepts: ["coordinate geometry", "distance formula", "circle equation"]}
+
+  - {topic: geometry, difficulty: 5, concepts: ["cyclic quadrilateral", "Ptolemy's theorem", "Brahmagupta's formula"]}
+  - {topic: geometry, difficulty: 5, concepts: ["radical axis", "radical center", "power of a point"]}
+  - {topic: geometry, difficulty: 5, concepts: ["3D geometry", "pyramid cross-section", "volume ratio"]}
+  - {topic: geometry, difficulty: 5, concepts: ["coordinate geometry", "circle and ellipse", "tangency conditions"]}
+  - {topic: geometry, difficulty: 5, concepts: ["nine-point circle", "Euler line", "orthocenter"]}
+  - {topic: geometry, difficulty: 5, concepts: ["spiral similarity", "complex plane geometry", "rotation and dilation"]}
+
+  # ── NUMBER THEORY (20 tasks: d3×5, d4×9, d5×6) ───────────────────────────
+  - {topic: number_theory, difficulty: 3, concepts: ["divisibility", "casting out nines", "modular arithmetic"]}
+  - {topic: number_theory, difficulty: 3, concepts: ["prime factorization", "number of divisors", "sum of divisors"]}
+  - {topic: number_theory, difficulty: 3, concepts: ["Euclidean algorithm", "gcd", "lcm"]}
+  - {topic: number_theory, difficulty: 3, concepts: ["perfect squares", "difference of squares", "factoring integers"]}
+  - {topic: number_theory, difficulty: 3, concepts: ["base conversion", "digit sum", "digital root"]}
+
+  - {topic: number_theory, difficulty: 4, concepts: ["Euler's totient", "multiplicative functions", "product formula"]}
+  - {topic: number_theory, difficulty: 4, concepts: ["Chinese remainder theorem", "simultaneous congruences"]}
+  - {topic: number_theory, difficulty: 4, concepts: ["quadratic residues", "perfect squares mod prime"]}
+  - {topic: number_theory, difficulty: 4, concepts: ["Fermat's little theorem", "order of element mod prime"]}
+  - {topic: number_theory, difficulty: 4, concepts: ["linear Diophantine equations", "integer solutions", "Bezout"]}
+  - {topic: number_theory, difficulty: 4, concepts: ["Legendre's formula", "prime power in factorial", "trailing zeros"]}
+  - {topic: number_theory, difficulty: 4, concepts: ["Wilson's theorem", "factorial modulo prime"]}
+  - {topic: number_theory, difficulty: 4, concepts: ["counting integers coprime to n", "inclusion-exclusion with primes"]}
+  - {topic: number_theory, difficulty: 4, concepts: ["perfect numbers", "Mersenne primes", "even perfect numbers"]}
+
+  - {topic: number_theory, difficulty: 5, concepts: ["order of element mod prime", "cycling powers", "pattern recognition"]}
+  - {topic: number_theory, difficulty: 5, concepts: ["exact prime power in factorial", "Legendre's formula", "trailing digits"]}
+  - {topic: number_theory, difficulty: 5, concepts: ["Pythagorean triples", "primitive triples", "parametric form"]}
+  - {topic: number_theory, difficulty: 5, concepts: ["factoring special forms", "cyclotomic polynomials", "n^k - 1"]}
+  - {topic: number_theory, difficulty: 5, concepts: ["digit problems", "number in multiple bases", "mod constraints"]}
+  - {topic: number_theory, difficulty: 5, concepts: ["counting divisor pairs", "multiplicative counting", "lattice point argument"]}
+
+  # ── COMBINATORICS (20 tasks: d3×5, d4×9, d5×6) ───────────────────────────
+  - {topic: combinatorics, difficulty: 3, concepts: ["bijection principle", "stars and bars", "integer compositions"]}
+  - {topic: combinatorics, difficulty: 3, concepts: ["inclusion-exclusion", "derangement counting"]}
+  - {topic: combinatorics, difficulty: 3, concepts: ["pigeonhole principle", "extremal argument"]}
+  - {topic: combinatorics, difficulty: 3, concepts: ["Pascal's triangle", "binomial theorem", "combinatorial identity"]}
+  - {topic: combinatorics, difficulty: 3, concepts: ["circular permutations", "necklace counting", "symmetry"]}
+
+  - {topic: combinatorics, difficulty: 4, concepts: ["ordinary generating functions", "coefficient extraction"]}
+  - {topic: combinatorics, difficulty: 4, concepts: ["derangements", "inclusion-exclusion", "subfactorial formula"]}
+  - {topic: combinatorics, difficulty: 4, concepts: ["Catalan numbers", "ballot problem", "Dyck paths"]}
+  - {topic: combinatorics, difficulty: 4, concepts: ["Stirling numbers", "set partitions", "Bell numbers"]}
+  - {topic: combinatorics, difficulty: 4, concepts: ["placing non-attacking pieces", "chessboard constraint", "case analysis"]}
+  - {topic: combinatorics, difficulty: 4, concepts: ["double counting", "handshake lemma", "bipartite graphs"]}
+  - {topic: combinatorics, difficulty: 4, concepts: ["Burnside's lemma", "rotation symmetry", "group action counting"]}
+  - {topic: combinatorics, difficulty: 4, concepts: ["domino tiling", "transfer matrix method", "Fibonacci recurrence"]}
+  - {topic: combinatorics, difficulty: 4, concepts: ["multiset coefficients", "distributing identical objects"]}
+
+  - {topic: combinatorics, difficulty: 5, concepts: ["sum of products of binomial coefficients", "combinatorial identity", "double counting"]}
+  - {topic: combinatorics, difficulty: 5, concepts: ["two-coloring edges of complete graph", "monochromatic triangles", "case analysis"]}
+  - {topic: combinatorics, difficulty: 5, concepts: ["tournament counting", "score sequences", "directed graph properties"]}
+  - {topic: combinatorics, difficulty: 5, concepts: ["linearity of expectation", "double counting via probability", "combinatorial identity"]}
+  - {topic: combinatorics, difficulty: 5, concepts: ["lattice paths with obstacles", "reflection principle", "constrained counting"]}
+  - {topic: combinatorics, difficulty: 5, concepts: ["recursive counting", "recurrence relation", "Catalan-type enumeration"]}
+
+  # ── PROBABILITY (12 tasks: d2×1, d3×4, d4×5, d5×2) ───────────────────────
+  - {topic: probability, difficulty: 2, concepts: ["basic probability", "sample space", "equally likely outcomes"]}
+
+  - {topic: probability, difficulty: 3, concepts: ["Bayes' theorem", "conditional probability", "posterior"]}
+  - {topic: probability, difficulty: 3, concepts: ["geometric probability", "continuous uniform", "favorable area"]}
+  - {topic: probability, difficulty: 3, concepts: ["expected value", "linearity of expectation", "indicator variables"]}
+  - {topic: probability, difficulty: 3, concepts: ["state machine", "recursive probability", "long-run proportion"]}
+
+  - {topic: probability, difficulty: 4, concepts: ["variance", "independence", "sum of independent variables"]}
+  - {topic: probability, difficulty: 4, concepts: ["binomial distribution", "negative binomial", "success run length"]}
+  - {topic: probability, difficulty: 4, concepts: ["conditional expectation", "law of total expectation"]}
+  - {topic: probability, difficulty: 4, concepts: ["counting via generating functions", "coefficient extraction"]}
+  - {topic: probability, difficulty: 4, concepts: ["random walk", "hitting time", "gambler's ruin"]}
+
+  - {topic: probability, difficulty: 5, concepts: ["geometric distribution", "coupon collector", "expected waiting time"]}
+  - {topic: probability, difficulty: 5, concepts: ["expected value of stopping game", "recursive expectation", "optimal strategy"]}
+
+  # ── TRIGONOMETRY (8 tasks: d2×2, d3×3, d4×3) ─────────────────────────────
+  - {topic: trigonometry, difficulty: 2, concepts: ["unit circle", "basic trig values", "special angles"]}
+  - {topic: trigonometry, difficulty: 2, concepts: ["trig identities", "Pythagorean identity", "double angle formulas"]}
+
+  - {topic: trigonometry, difficulty: 3, concepts: ["law of sines", "law of cosines", "ambiguous case"]}
+  - {topic: trigonometry, difficulty: 3, concepts: ["product-to-sum", "sum-to-product", "angle addition formulas"]}
+  - {topic: trigonometry, difficulty: 3, concepts: ["inverse trig functions", "composition", "principal value"]}
+
+  - {topic: trigonometry, difficulty: 4, concepts: ["Euler's formula", "complex exponentials", "De Moivre's theorem"]}
+  - {topic: trigonometry, difficulty: 4, concepts: ["Chebyshev polynomials", "cos of multiple angles", "roots of unity filter"]}
+  - {topic: trigonometry, difficulty: 4, concepts: ["trig substitution", "parametric equations", "area via trig"]}

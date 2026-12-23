@@ -1,0 +1,16 @@
+name: smoke_test
+generator_model: claude-sonnet-4-6
+judge_model: claude-opus-4-7
+
+problems:
+  - topic: geometry
+    difficulty: 2
+    count: 1
+
+  - topic: algebra
+    difficulty: 3
+    count: 1
+
+  - topic: number_theory
+    difficulty: 4
+    count: 1

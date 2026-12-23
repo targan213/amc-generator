@@ -1,0 +1,45 @@
+name: varied_10
+generator_model: claude-sonnet-4-6
+judge_model: claude-opus-4-7
+
+problems:
+  - topic: algebra
+    difficulty: 3
+    concepts: ["systems of equations", "word problems"]
+
+  - topic: geometry
+    difficulty: 4
+    subtopics:
+      - {name: "circle tangents", count: 1}
+
+  - topic: number_theory
+    difficulty: 3
+    concepts: ["divisibility", "prime factorization"]
+
+  - topic: combinatorics
+    difficulty: 4
+    concepts: ["counting", "inclusion-exclusion"]
+
+  - topic: probability
+    difficulty: 3
+    concepts: ["conditional probability"]
+
+  - topic: algebra
+    difficulty: 5
+    concepts: ["polynomials", "roots", "Vieta's formulas"]
+
+  - topic: geometry
+    difficulty: 2
+    concepts: ["similar triangles", "area"]
+
+  - topic: number_theory
+    difficulty: 4
+    concepts: ["modular arithmetic", "remainders"]
+
+  - topic: combinatorics
+    difficulty: 2
+    concepts: ["permutations", "arrangements"]
+
+  - topic: probability
+    difficulty: 4
+    concepts: ["geometric probability", "expected value"]

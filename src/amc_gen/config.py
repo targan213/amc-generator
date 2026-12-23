@@ -5,7 +5,7 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     anthropic_api_key: str = ""
     model: str = "claude-opus-4-7"
-    embed_model: str = "all-MiniLM-L6-v2"
+    embed_model: str = "BAAI/bge-large-en-v1.5"
     chroma_path: str = "chroma_db"
     n_retrieve: int = 5
 

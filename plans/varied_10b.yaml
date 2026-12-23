@@ -1,0 +1,44 @@
+name: varied_10b
+generator_model: claude-sonnet-4-6
+judge_model: claude-opus-4-7
+
+problems:
+  - topic: algebra
+    difficulty: 4
+    concepts: ["logarithms", "exponential equations"]
+
+  - topic: geometry
+    difficulty: 3
+    concepts: ["angle bisector", "incircle", "inradius"]
+
+  - topic: number_theory
+    difficulty: 2
+    concepts: ["gcd", "lcm", "Euclidean algorithm"]
+
+  - topic: combinatorics
+    difficulty: 5
+    concepts: ["generating functions", "recurrence relations"]
+
+  - topic: algebra
+    difficulty: 2
+    concepts: ["quadratic formula", "sum and product of roots"]
+
+  - topic: geometry
+    difficulty: 5
+    concepts: ["power of a point", "radical axis", "cyclic quadrilateral"]
+
+  - topic: number_theory
+    difficulty: 3
+    concepts: ["Euler totient", "multiplicative functions"]
+
+  - topic: combinatorics
+    difficulty: 3
+    concepts: ["bijection", "stars and bars", "integer partitions"]
+
+  - topic: algebra
+    difficulty: 3
+    concepts: ["arithmetic sequences", "geometric sequences", "sum formulas"]
+
+  - topic: geometry
+    difficulty: 4
+    concepts: ["area of triangle", "Heron's formula", "circumradius"]

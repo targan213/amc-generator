@@ -1,0 +1,20 @@
+name: easy_bank
+generator_model: claude-sonnet-4-6
+judge_model: claude-opus-4-7
+
+problems:
+  - topic: algebra
+    difficulty: 1
+    count: 2
+
+  - topic: geometry
+    difficulty: 2
+    count: 2
+
+  - topic: number_theory
+    difficulty: 1
+    count: 2
+
+  - topic: combinatorics
+    difficulty: 2
+    count: 2
